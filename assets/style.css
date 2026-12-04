@@ -415,6 +415,7 @@ section { position: relative; }
   margin-bottom: 1.75rem; width: 100%; max-width: 560px; text-align: left;
   display: grid; gap: .6rem; justify-items: start;
 }
+.hero-livro-tam { white-space: nowrap; }
 .hero-livro-titulo { color: var(--gold-light); font-weight: 700; font-size: 1.1rem; }
 .hero-livro-texto, .hero-livro-ajuda { color: var(--white); font-size: 1rem; line-height: 1.5; }
 .hero-livro-ajuda { font-size: .85rem; color: rgba(255,255,255,.75); }

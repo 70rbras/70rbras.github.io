@@ -413,7 +413,7 @@ function renderLivro() {
   if (livro.arquivo) {
     box.innerHTML = titulo +
       '<a class="btn btn--primary hero-livro-btn" id="hero-livro-btn" href="' + e(livro.arquivo) + '" download>' +
-      'Baixar o livro de resumos (PDF)</a>' +
+      '<span>Baixar o livro de resumos <span class="hero-livro-tam" id="hero-livro-tam">(PDF)</span></span></a>' +
       '<p class="hero-livro-ajuda">No celular, toque no botão e escolha Salvar ou Compartilhar para guardar o arquivo no aparelho.</p>';
     box.hidden = false;
     /* Tamanho lido do servidor; sem resposta, o botão fica sem ele. */
@@ -421,8 +421,10 @@ function renderLivro() {
       const bytes = Number(r.headers.get('content-length'));
       if (!r.ok || !bytes) return;
       const mb = (bytes / 1048576).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
-      const btn = document.getElementById('hero-livro-btn');
-      if (btn) btn.textContent = 'Baixar o livro de resumos (PDF, ' + mb + ' MB)';
+      /* O tamanho vai num trecho que não quebra linha, para "1,1 MB" não se
+         separar no celular. */
+      const tam = document.getElementById('hero-livro-tam');
+      if (tam) tam.textContent = '(PDF, ' + mb + ' MB)';
     }).catch(() => {});
     return;
   }
