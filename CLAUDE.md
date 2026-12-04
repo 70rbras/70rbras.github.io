@@ -340,6 +340,9 @@ De 23 a 25/11 o contador da Home dá lugar ao bloco "Agora / A seguir", lido de 
 ### Jantar de Confraternização
 Tudo em `data/config.js` → `jantar`. **Para ocultar tudo (seção, aviso, card de datas, link na programação): `visivel: false`.** As instruções de pagamento somem sozinhas depois do prazo `jantar-adesao` de `data/dates.js`; no último dia do prazo a seção mostra o chip vermelho "Último dia" e um alerta acima de "Como aderir" (prazo estendido para 18/11 em 18/11/2026); a seção some depois do dia do jantar. Agência e conta bancária ficam de fora de propósito (decisão de 16/11/2026): só chave Pix além de favorecido.
 
+### Livro de Resumos
+Tudo em `data/config.js` → `livro_resumos`. Com `arquivo` vazio, a faixa do Hero da Home anuncia o momento de `publicacao` (horário de Brasília) e remete à busca da programação; passado esse momento sem arquivo, diz que o livro será publicado em breve. Para publicar, copiar o PDF para `assets/documentos/` e preencher `arquivo` com o caminho: a faixa passa a mostrar o botão de download, com o tamanho lido do servidor, além da instrução para guardar o arquivo no celular. O PDF fica fora da lista CASCO do `sw.js` por causa do peso; `data/config.js` está nela, então a publicação soma um a `VERSAO`. Bloco ausente oculta a faixa.
+
 ### Mudar links de inscrição/submissão
 Editar `data/config.js`, campos `link_inscricoes`, `link_submissao` e `link_area_inscrito`.
 

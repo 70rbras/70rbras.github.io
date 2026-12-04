@@ -119,6 +119,19 @@ const CONFIG = {
     instagram: "https://www.instagram.com/70rbras"
   },
 
+  // ─── LIVRO DE RESUMOS ─────────────────────────────────────────────────────
+  // Faixa no Hero da Home, abaixo do bloco do contador. Bloco ausente = sem faixa.
+  //   arquivo    → caminho do PDF; vazio = livro ainda não publicado: a faixa
+  //                anuncia a publicação em vez de oferecer o download
+  //   publicacao → "AAAA-MM-DDTHH:MM" (horário de Brasília), anunciado enquanto
+  //                `arquivo` estiver vazio; passado esse momento sem arquivo,
+  //                a faixa diz apenas que o livro será publicado em breve
+  // O tamanho do arquivo exibido no botão é lido do servidor, não daqui.
+  livro_resumos: {
+    arquivo:    "",
+    publicacao: "2026-12-04T14:00"
+  },
+
   // ─── FAIXA DE AVISO (topo de todas as páginas) ────────────────────────────
   // Mostra o PRIMEIRO aviso da lista que estiver dentro do período [inicio, fim].
   // Fora do período, o aviso some sozinho. Lista vazia = sem faixa.

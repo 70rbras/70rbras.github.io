@@ -374,7 +374,7 @@ section { position: relative; }
 /* Convite discreto à inscrição, abaixo dos botões do Hero */
 .hero-inscricao { margin-top: 1.1rem; font-size: .9rem; color: rgba(255,255,255,.7); }
 .hero-inscricao a { color: var(--gold-light); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.hero-countdown[hidden], .hero-agora[hidden], .hero-inscricao[hidden], #inscricoes-cta[hidden] { display: none; }
+.hero-countdown[hidden], .hero-agora[hidden], .hero-livro[hidden], .hero-inscricao[hidden], #inscricoes-cta[hidden] { display: none; }
 
 /* Modo evento: "Agora" e "A seguir" no lugar do contador */
 .hero-agora {
@@ -408,7 +408,18 @@ section { position: relative; }
 .hero-agora-fim { color: var(--gold-light); font-weight: 700; font-size: 1.1rem; }
 .hero-agora-wasa { margin-top: .6rem; color: var(--white); font-size: 1rem; line-height: 1.5; }
 .hero-agora-wasa a { color: var(--gold-light); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-@media (max-width: 960px) { .hero-agora { align-self: center; } }
+/* Livro de Resumos: mesmo cartão do bloco "Agora", abaixo dele */
+.hero-livro {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--radius); padding: 1.1rem 1.3rem; backdrop-filter: blur(8px);
+  margin-bottom: 1.75rem; width: 100%; max-width: 560px; text-align: left;
+  display: grid; gap: .6rem; justify-items: start;
+}
+.hero-livro-titulo { color: var(--gold-light); font-weight: 700; font-size: 1.1rem; }
+.hero-livro-texto, .hero-livro-ajuda { color: var(--white); font-size: 1rem; line-height: 1.5; }
+.hero-livro-ajuda { font-size: .85rem; color: rgba(255,255,255,.75); }
+.hero-livro a:not(.btn) { color: var(--gold-light); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 960px) { .hero-agora, .hero-livro { align-self: center; } }
 @media (max-width: 600px) {
   .hero-agora li a { grid-template-columns: 1fr; }
   .hero-agora-hora { grid-row: auto; }

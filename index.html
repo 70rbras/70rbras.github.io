@@ -96,6 +96,8 @@
         <!-- Modo evento: durante os dias do congresso, toma o lugar do contador.
              Preenchido a partir de data/programacao.json (ver renderAgora). -->
         <div class="hero-agora" id="hero-agora" aria-live="polite" hidden></div>
+        <!-- Livro de Resumos: lido de CONFIG.livro_resumos (ver renderLivro). -->
+        <div class="hero-livro" id="hero-livro" hidden></div>
         <!-- Previsão do tempo dos dias do evento (assets/clima.js); oculta sem previsão. -->
         <div class="hero-clima" id="hero-clima" hidden></div>
         <div class="hero-actions reveal reveal-delay-4">
@@ -391,6 +393,63 @@ function applyConfig() {
   const hoje = Agenda.agora().data;
   if (hoje < evento.inicio) startCountdown(new Date(evento.inicio + 'T09:00:00-03:00'));
   else renderAgora();
+  renderLivro();
+}
+
+/* ═══════════════════════════════════════════════
+   LIVRO DE RESUMOS
+   Lido de CONFIG.livro_resumos. Com `arquivo`, oferece o download e diz como
+   guardar o PDF no celular. Sem ele, anuncia o momento da publicação; passado
+   esse momento, diz apenas que o livro será publicado em breve. O relógio é o
+   de Brasília (Agenda.agora), que aceita ?agora= para conferência.
+════════════════════════════════════════════════ */
+function renderLivro() {
+  const box = document.getElementById('hero-livro');
+  const livro = CONFIG.livro_resumos;
+  if (!box || !livro || typeof Agenda === 'undefined') return;
+  const e = Agenda.escapar;
+  const titulo = '<p class="hero-livro-titulo">Livro de Resumos da ' + e(CONFIG.evento.edicao) + '</p>';
+
+  if (livro.arquivo) {
+    box.innerHTML = titulo +
+      '<a class="btn btn--primary hero-livro-btn" id="hero-livro-btn" href="' + e(livro.arquivo) + '" download>' +
+      'Baixar o livro de resumos (PDF)</a>' +
+      '<p class="hero-livro-ajuda">No celular, toque no botão e escolha Salvar ou Compartilhar para guardar o arquivo no aparelho.</p>';
+    box.hidden = false;
+    /* Tamanho lido do servidor; sem resposta, o botão fica sem ele. */
+    fetch(livro.arquivo, { method: 'HEAD' }).then(r => {
+      const bytes = Number(r.headers.get('content-length'));
+      if (!r.ok || !bytes) return;
+      const mb = (bytes / 1048576).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+      const btn = document.getElementById('hero-livro-btn');
+      if (btn) btn.textContent = 'Baixar o livro de resumos (PDF, ' + mb + ' MB)';
+    }).catch(() => {});
+    return;
+  }
+
+  const dataPub = String(livro.publicacao || '').slice(0, 10);
+  const minPub = Agenda.minutos(String(livro.publicacao || '').slice(11, 16));
+  const ag = Agenda.agora();
+  const antes = dataPub && minPub !== null &&
+    (ag.data < dataPub || (ag.data === dataPub && ag.min < minPub));
+  const busca = ' Até lá, os resumos podem ser consultados na ' +
+    '<a href="programacao.html#busca">busca da programação</a>.';
+  let frase;
+  if (antes) {
+    const semana = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira',
+                    'quinta-feira', 'sexta-feira', 'sábado'];
+    const [a, m, d] = dataPub.split('-').map(Number);
+    const diaSemana = semana[new Date(Date.UTC(a, m - 1, d)).getUTCDay()];
+    const diaMes = dataPorExtenso(dataPub).replace(/ de \d{4}$/, '');
+    const h = Math.floor(minPub / 60), mi = minPub % 60;
+    const hora = h + 'h' + (mi ? String(mi).padStart(2, '0') : '');
+    frase = 'O livro estará disponível para download nesta página a partir de ' +
+      e(diaSemana + ', ' + diaMes + ', às ' + hora) + '.';
+  } else {
+    frase = 'O livro será publicado nesta página em breve.';
+  }
+  box.innerHTML = titulo + '<p class="hero-livro-texto">' + frase + busca + '</p>';
+  box.hidden = false;
 }
 
 /* ═══════════════════════════════════════════════

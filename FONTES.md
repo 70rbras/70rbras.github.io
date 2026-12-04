@@ -33,6 +33,7 @@ Quem mantém o site deve ler as seções 1 e 2. Quem apenas edita conteúdo dura
 | Sala do WASA | `data/wasa.js`, campo `wasaInfo.sala` (endereço segue em `data/config.js`) | `wasa.html`, bloco da home |
 | Fundo de Financiamento | `data/fundo.js`, com o prazo em `data/dates.js` | `fundo-estudante.html` |
 | Hospedagem, gráficas, perguntas frequentes | `data/hotels.js`, `data/graficas.js`, `data/faq.js` | `logistica.html`, `faq.html` |
+| Livro de Resumos: caminho do PDF além do momento anunciado enquanto ele não sai | `data/config.js`, campo `livro_resumos` (`arquivo` vazio anuncia a publicação; preenchido oferece o download); o PDF fica em `assets/documentos/` | Hero da Home |
 | Faixa de aviso no topo | `data/config.js`, campo `avisos`, com prazo por `fim_id`; dia, horário além de local por `atividade_id`, lidos de `data/programacao.json` | todas as páginas |
 | Prédios do evento (nome, endereço, sigla explicada, orientação padrão de como chegar) além do trajeto entre eles | `data/config.js`, campos `predios` e `trajeto`; o que acontece em cada prédio vem da planilha | `logistica.html#local`, faixa de aviso, Home (Agora / A seguir), `premios.html` |
 | Jantar de Confraternização: valores, Pix, formulário, interruptor `visivel` | `data/config.js`, campo `jantar`; prazo de adesão em `data/dates.js` (`jantar-adesao`); dia, horário além de mapa na atividade `PREMIACAO` da planilha | `index.html#jantar`, faixa de aviso, Próximas datas, cartão da programação |
