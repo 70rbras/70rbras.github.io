@@ -128,7 +128,7 @@ const CONFIG = {
   //                a faixa diz apenas que o livro será publicado em breve
   // O tamanho do arquivo exibido no botão é lido do servidor, não daqui.
   livro_resumos: {
-    arquivo:    "",
+    arquivo:    "assets/documentos/livro-de-resumos-70rbras-2026.pdf",
     publicacao: "2026-12-04T14:00"
   },
 
